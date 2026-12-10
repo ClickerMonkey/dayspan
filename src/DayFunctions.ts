@@ -474,7 +474,7 @@ export function addMonths(x: Date, amount: number): void
   const month = x.getMonth() + amount;
 
   const y = new Date(0)
-  y.setFullYear(y.getFullYear(), month, 1)
+  y.setFullYear(x.getFullYear(), month, 1)
   y.setHours(0, 0, 0, 0)
   const dayMax = getDaysInMonth(y);
 
