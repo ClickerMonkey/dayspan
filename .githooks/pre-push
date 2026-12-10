@@ -1,0 +1,3 @@
+#!/bin/sh
+# Refuses a push that holds raw NUL bytes
+exec node scripts/check-nul.mjs --pre-push

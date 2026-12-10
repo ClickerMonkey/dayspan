@@ -33,7 +33,9 @@
     "release:preflight": "irish-pub",
     "release:preflight:package": "npm pack",
     "size": "shx echo \"Gzipped Size:\" && cross-var strip-json-comments --no-whitespace $npm_package_main | gzip-size",
-    "typings": "tsc -p tsconfig.typings.json"
+    "typings": "tsc -p tsconfig.typings.json",
+    "prepare": "node scripts/check-nul.mjs --install",
+    "check:nul": "node scripts/check-nul.mjs"
   },
   "config": {
     "commitizen": {

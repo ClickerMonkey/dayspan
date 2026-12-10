@@ -54,6 +54,8 @@ jobs:
       - name: Build (runs the tests first)
         if: steps.version.outputs.new == 'true' || inputs.dry_run
         run: npm run build
+      - name: No raw NUL bytes (source and built output)
+        run: node scripts/check-nul.mjs --built
       - if: steps.version.outputs.new == 'true' || inputs.dry_run
         run: npm pack --dry-run
       - name: Publish
