@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.3.1
+
+### Fixed
+
+- **Adding months, quarters or years at the end of a month** (#61). `day.add('month' | 'quarter' | 'year', n)`
+  clamps to the last day of the target month, but measured that month in 1970 instead of the target year: a leap-year
+  February clamped to the 28th (Jan 31 2024 + 1 month gave Feb 28), and some adds landed in March (Mar 31 1995 -
+  25 months gave Mar 1 1993). Now Feb 29 2024 and Feb 28 1993.
+
+### Changed
+
+- Development dependencies updated with their security fixes (the published package still depends only on
+  `iteratez`).
+
 ## 1.3.0
 
 ### Added
