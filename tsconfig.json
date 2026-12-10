@@ -20,7 +20,8 @@
     "declaration": true,
     "declarationDir": "typings",
     "stripInternal": true,
-    "noUnusedLocals": true
+    "noUnusedLocals": true,
+    "types": ["jest", "node"]
   },
   "include": [
     "./src"
