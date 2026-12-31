@@ -82,15 +82,9 @@
     "uglifyjs-webpack-plugin": "2.1.2",
     "validate-commit-msg": "2.14.0",
     "webpack": "4.30.0",
-    "webpack-cli": "3.3.0",
-    "webpack-config-utils": "2.3.1"
+    "webpack-cli": "3.3.0"
   },
   "dependencies": {
     "iteratez": "1.2.2"
-  },
-  "overrides": {
-    "webpack-combine-loaders": {
-      "qs": "6.5.3"
-    }
   }
 }
