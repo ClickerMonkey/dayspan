@@ -1,5 +1,5 @@
 
-import { UnitRecord } from '../DayFunctions';
+import { Unit, UnitRecord } from '../DayFunctions';
 import { Functions as fn } from '../Functions';
 import { Locale, Locales } from '../Locale';
 
@@ -80,7 +80,7 @@ const de: Locale =
 
   scheduleAtTimes: ' um ',
 
-  scheduleDuration: (duration, unit) => ' mit einer Dauer von ' + duration + ' ' + (unit ? (duration !== 1 ? unitToWordPlural[unit] : unitToWordSingular[unit]) + ' ' : ''),
+  scheduleDuration: (duration, unit) => ' mit einer Dauer von ' + duration + ' ' + (unit ? (duration !== 1 ? unitToWordPlural[unit as Unit] : unitToWordSingular[unit as Unit]) + ' ' : ''),
 
   scheduleExcludes: ' mit Ausnahme vom ',
   scheduleIncludes: ' mit Einnahme vom ',

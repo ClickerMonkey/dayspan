@@ -147,8 +147,8 @@ export class Pattern
     else
     {
       this.applyGeneric(day,
-        (prop, frequency) => schedule[ prop ] = frequency,
-        (prop) => delete schedule[ prop ]
+        (prop, frequency) => (schedule as any)[ prop ] = frequency,
+        (prop) => delete (schedule as any)[ prop ]
       );
     }
 
@@ -169,7 +169,7 @@ export class Pattern
   {
     for (const prop of Pattern.PROPS)
     {
-      const rule = this.rules[ prop ];
+      const rule = this.rules[ prop as keyof PatternRules ];
 
       // Should have one value
       if (rule === 1)
@@ -212,11 +212,11 @@ export class Pattern
   {
     if (schedule instanceof Schedule)
     {
-      return this.isMatchGeneric((prop) => schedule[ prop ].input, exactlyWith);
+      return this.isMatchGeneric((prop) => (schedule as any)[ prop ].input, exactlyWith);
     }
     else
     {
-      return this.isMatchGeneric((prop) => schedule[ prop ], exactlyWith);
+      return this.isMatchGeneric((prop) => (schedule as any)[ prop ], exactlyWith);
     }
   }
 
@@ -236,7 +236,7 @@ export class Pattern
 
     for (const prop of Pattern.PROPS)
     {
-      const rule = this.rules[ prop ];
+      const rule = this.rules[ prop as keyof PatternRules ];
       const curr = getFrequency( prop );
 
       // Optional, skip it

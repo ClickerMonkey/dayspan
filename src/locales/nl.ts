@@ -1,5 +1,5 @@
 
-import { UnitRecord } from '../DayFunctions';
+import { Unit, UnitRecord } from '../DayFunctions';
 import { Locale, Locales } from '../Locale';
 
 // tslint:disable: no-magic-numbers
@@ -81,7 +81,7 @@ const lc: Locale =
 
   scheduleAtTimes: ' om ',
 
-  scheduleDuration: (duration, unit) => ' gedurende ' + duration + ' ' + (unit ? (duration !== 1 ? unitToWordPlural[unit] : unitToWordSingular[unit]) + ' ' : ''),
+  scheduleDuration: (duration, unit) => ' gedurende ' + duration + ' ' + (unit ? (duration !== 1 ? unitToWordPlural[unit as Unit] : unitToWordSingular[unit as Unit]) + ' ' : ''),
 
   scheduleExcludes: ' met uitzondering van ',
   scheduleIncludes: ' inclusief ',

@@ -213,7 +213,7 @@ export class Parse
     out: ScheduleModifier<T> = new ScheduleModifier<T>(),
     timed: boolean = false): ScheduleModifier<T>
   {
-    const map = {};
+    const map: { [id: string]: T } = {};
 
     if (fn.isArray(input))
     {
@@ -242,7 +242,7 @@ export class Parse
     {
       for (const identifier in input)
       {
-        map[ identifier ] = parseMeta( input[ identifier ] );
+        map[ identifier ] = parseMeta( (input as any)[ identifier ] );
       }
     }
 

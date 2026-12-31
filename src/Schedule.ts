@@ -645,7 +645,7 @@ export class Schedule<M>
 
     const occurs = this.maxOccurrences;
     const start = this.start[prop];
-    const frequency = this[prop];
+    const frequency = (this as any)[ prop ];
 
     if (frequency)
     {
@@ -1375,7 +1375,7 @@ export class Schedule<M>
    */
   public setFrequency(property: DayProperty, frequency?: FrequencyValue): this
   {
-    this[ property ] = Parse.frequency( frequency, property );
+    (this as any)[ property ] = Parse.frequency( frequency, property );
 
     return this;
   }
@@ -1577,7 +1577,7 @@ export class Schedule<M>
       const value = toTime[ prop ];
       const frequency: FrequencyCheck = Parse.frequency( [value], prop );
 
-      this[ prop ] = frequency;
+      (this as any)[ prop ] = frequency;
     }
 
     if (this.times.length === 1 && takeTime)
@@ -1618,7 +1618,7 @@ export class Schedule<M>
       return null;
     }
 
-    const startOfYear: Day = Day.build( this.year.input[0], 0, 1 );
+    const startOfYear: Day = Day.build( (this.year.input as number[])[0], 0, 1 );
     const start: Day = this.iterateDaycast( startOfYear, 1, true, true, Constants.DAYS_IN_YEAR ).first();
 
     if (!start)
