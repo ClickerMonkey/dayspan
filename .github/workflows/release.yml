@@ -27,14 +27,11 @@ jobs:
     # GitHub-hosted on purpose: npm's trusted publishing only accepts a cloud runner's OIDC token.
     runs-on: ubuntu-latest
     environment: npm
-    env:
-      # webpack 4 uses an md4 hash Node 17+ only offers with the legacy OpenSSL provider.
-      NODE_OPTIONS: --openssl-legacy-provider
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           registry-url: https://registry.npmjs.org
       - name: Is this version new?
         id: version
