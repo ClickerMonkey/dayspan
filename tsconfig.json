@@ -12,7 +12,6 @@
     "strict": true,
     "strictNullChecks": false,
     "allowSyntheticDefaultImports": true,
-    "suppressImplicitAnyIndexErrors": true,
     "forceConsistentCasingInFileNames": true,
     "pretty": true,
     "sourceMap": true,
@@ -21,7 +20,7 @@
     "declarationDir": "typings",
     "stripInternal": true,
     "noUnusedLocals": true,
-    "types": ["jest", "node"]
+    "types": ["jest"]
   },
   "include": [
     "./src"

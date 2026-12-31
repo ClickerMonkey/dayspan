@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- **Build toolchain modernized** (development only; no API change). TypeScript 5.9, jest 30 + ts-jest, and rollup in
+  place of webpack 4: `npm run build` works on current Node without `NODE_OPTIONS=--openssl-legacy-provider`.
+  `dist/dayspan.js` is still one minified ES5 UMD bundle (global `ds`, AMD module `ds`, iteratez bundled in), and
+  `dist/dayspan.js.map` is now a real source map. The typings declare getters as `get x(): T` (TypeScript 3.6+
+  syntax) where they used to say `readonly x: T`. tslint, commitizen, standard-version and the other unused tools
+  are gone, and so is the `docs` script.
+
 ## 1.3.1
 
 ### Fixed

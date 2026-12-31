@@ -1,7 +1,5 @@
 // Place your settings in this file to overwrite default and user settings.
 {
-  "tslint.autoFixOnSave": true,
-  "tslint.enable": true,
   "editor.formatOnSave": true,
   "prettier.printWidth": 120,
   "prettier.singleQuote": true,
